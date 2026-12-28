@@ -10,25 +10,25 @@
     <body>
         <a href="/settings"><i class="fa fa-gear" style="font-size:36px;"></i></a>
         <h1>OFFSTREAM</h1>
-        <div>
-          <center><button class="buttonactive" type="button" onclick="gotoMov()">Movies</button>
-          <button class="button" type="button" onclick="gotoLib()">Library</button><p id="demo"></p></center>
-        </div>
+        <nav style="text-align: center;">
+            <a class="buttonactive" aria-current="page" href="{{ url_for('index') }}">Movies</a>
+            <a class="button" href="{{ url_for('lib') }}">Library</a>
+        </nav>
         <div class="container">
-          <div class="container-12">
-            <ul>
-              <center><div id="movielist" class="movielist"></div></center>
+            <ul class="movielist">
+                {% for item in movies %}
+                <li>
+                    <a href="{{ item.href }}" title="{{ item.title }}">
+                        <div class="responsive">
+                            <div class="gallery">
+                                <img src="{{ item.img_src }}" alt="" width="600" height="400">
+                                <div class="desc">{{ item.display_name }}</div>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                {% endfor %}
             </ul>
-
-		  </div>
         </div>
     </body>
-    <script>
-        document.getElementById("movielist").innerHTML = decodeURIComponent("{{movielist}}")
-
-        function gotoLib() {
-          document.getElementById("movielist").innerHTML = "Loading..";
-          location.href='/lib';
-        }
-    </script>
 </html>
